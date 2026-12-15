@@ -6,8 +6,10 @@ daily limits, and blocks an app with an overlay once its limit is hit.
 Windows-only (uses `pywin32` and the Windows registry).
 
 ---
+## The Problem
+In a modern age where attention is largely geared towards screens and app usage, there is a prominent epidemic of time being wasted as well unconsciously reduced focus. This application is largely geared towards those who want to take back their focus and keep track of their usage of other applications. We also drew inspiration from the screen-time feature of IOS and mac, so we decided to make a version for Windows. This project is ultimately to help those get away from excessive screens to being in the outside world living the experience that truly makes us happy.
 
-## Features
+## Key Features
 
 - **Foreground-only tracking**:- counts time only when an app is focused
   and you're actually active (idle detection via last input time)
@@ -19,7 +21,7 @@ Windows-only (uses `pywin32` and the Windows registry).
 - **Theming**:- Dark / Light / Match Windows, plus 11 color palettes
 - **Statistics**:- today / this week / this month totals, per-app breakdown
 
-## Tech Stack
+## Technologies
 
 - Python 3.10+
 - Tkinter + `ttk`
@@ -29,7 +31,7 @@ Windows-only (uses `pywin32` and the Windows registry).
 
 ---
 
-## Installation
+## Setup and Usage
 
 ```bash
 git clone https://github.com/RamezElhadad/windows-focus-rescue.git
