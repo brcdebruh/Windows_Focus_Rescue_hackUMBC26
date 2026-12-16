@@ -6,8 +6,35 @@ daily limits, and blocks an app with an overlay once its limit is hit.
 Windows-only (uses `pywin32` and the Windows registry).
 
 ---
+
 ## The Problem
+
 In a modern age where attention is largely geared towards screens and app usage, there is a prominent epidemic of time being wasted as well unconsciously reduced focus. This application is largely geared towards those who want to take back their focus and keep track of their usage of other applications. We also drew inspiration from the screen-time feature of IOS and mac, so we decided to make a version for Windows. This project is ultimately to help those get away from excessive screens to being in the outside world living the experience that truly makes us happy.
+
+---
+
+## Technologies
+
+- Python 3.10+
+- Tkinter + `ttk`
+- `psutil` -> process monitoring
+- `pywin32` -> foreground window detection
+- Windows Registry -> installed-apps list, system theme detection
+
+---
+
+## how to set up, build, or run it
+
+```bash
+git clone https://github.com/RamezElhadad/windows-focus-rescue.git
+cd windows-focus-rescue
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
+
+---
 
 ## Key Features
 
@@ -21,28 +48,21 @@ In a modern age where attention is largely geared towards screens and app usage,
 - **Theming**:- Dark / Light / Match Windows, plus 11 color palettes
 - **Statistics**:- today / this week / this month totals, per-app breakdown
 
-## Technologies
+---
 
-- Python 3.10+
-- Tkinter + `ttk`
-- `psutil` -> process monitoring
-- `pywin32` -> foreground window detection
-- Windows Registry -> installed-apps list, system theme detection
+## My role
+
+I lead the team of 4 in coming up with the ideas for the layout and features of the app. I worked on the overlay block portion for the desired apps/websites to block.
 
 ---
 
-## Setup and Usage
+## Screenshots
 
-```bash
-git clone https://github.com/RamezElhadad/windows-focus-rescue.git
-cd windows-focus-rescue
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python main.py
-```
+[---](https://devpost.com/software/windows-os-screen-time)
 
 ---
+
+
 
 ## Project Structure
 
@@ -61,7 +81,7 @@ windows-focus-rescue/
 
 ---
 
-## How to Use
+## How to Test it
 
 1. **Set a parent password** — Dashboard → "Who is using the PC"
 2. **Set app limits** — App Limits tab (parent password required), enable an
@@ -71,37 +91,3 @@ windows-focus-rescue/
    per-app limit status
 5. **When a limit is hit** — a blocking overlay appears over that app's window
 
----
-
-## Data & Privacy
-
-- All data is stored locally in `screentime_data.json` — nothing is sent
-  anywhere
-- History is retained for the last 90 days
-- The "today" bucket is keyed by calendar date, but there's no active
-  midnight rollover — see Known Limitations below
-
----
-
-## Known Limitations
-
-- **No midnight reset while the app is running.** The tracker doesn't split
-  time at midnight; if the app stays open overnight, time can be misattributed
-  to the wrong day until the app restarts. Don't rely on "daily" limits being
-  exact if you never close the app.
-- **`Close App` closes every process matching that name** — e.g. all Chrome
-  windows, not just the one that was focused and blocked.
-- **System-process filtering is a hardcoded name list** in `process_utils.py`
-  — it won't catch every Windows helper process, and may occasionally list
-  one as if it were a trackable app.
-- **Wrong parent password fails silently** — no error dialog, just no unlock.
-  Useful to know if you're debugging "nothing happened."
-- Blocking is per-window overlay, not a system-wide lock — closing/reopening
-  fast enough, or a second window of the same app, isn't covered instantly.
-- Some UWP/Microsoft Store apps may not resolve cleanly in the installed-apps
-  list (registry-based lookup).
-
----
-
-**Made with focus**, Windows Focus Rescue  
-The app was made for hackUMBC 2026
