@@ -58,7 +58,7 @@ I lead the team of 4 in coming up with the ideas for the layout and features of 
 
 ## Screenshots
 
-[---](https://devpost.com/software/windows-os-screen-time)
+[[---](https://devpost.com/software/windows-os-screen-time)](https://devpost.com/software/windows-os-screen-time)
 
 ---
 
